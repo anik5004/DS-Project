@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorted Student ID Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 720px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .input-section {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-success {
+            background: #16a34a;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .btn-secondary {
+            background: #4b5563;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #374151;
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+        }
+
+        .output-section {
+            margin-top: 20px;
+        }
+
+        .output-section h3 {
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        .output {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            padding: 18px;
+            min-height: 90px;
+            border-radius: 14px;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .message {
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+        }
+
+        .array-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .array-item {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: #f3f4f6;
+            padding: 14px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 20px;
+            color: #111827;
+        }
+
+        .stat-card span {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .menu {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .menu button:last-child {
+                grid-column: span 2;
+            }
+
+            .stats {
+                flex-direction: column;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Sorted Student ID Manager</h1>
+        <p>Insert, delete, search, and display student IDs in sorted order.</p>
+    </div>
+
+    <div class="input-section">
+        <label for="studentIdInput">Student ID</label>
+        <input 
+            type="number" 
+            id="studentIdInput" 
+            placeholder="Enter a student ID, e.g. 101"
+            min="1"
+        >
+
+        <div class="menu">
+            <button class="btn-primary" onclick="insertStudentId()">Insert</button>
+            <button class="btn-danger" onclick="deleteStudentId()">Delete</button>
+            <button class="btn-success" onclick="searchStudentId()">Search</button>
+            <button class="btn-secondary" onclick="displayArray()">Display</button>
+            <button class="btn-warning" onclick="exitProgram()">Exit</button>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <strong id="totalCount">0</strong>
+            <span>Total IDs</span>
+        </div>
+        <div class="stat-card">
+            <strong id="smallestId">-</strong>
+            <span>Smallest ID</span>
+        </div>
+        <div class="stat-card">
+            <strong id="largestId">-</strong>
+            <span>Largest ID</span>
+        </div>
+    </div>
+
+    <div class="output-section">
+        <h3>Output</h3>
+        <div class="output" id="output">
+            Welcome! Choose an action to begin.
+        </div>
+    </div>
+</div>
+
+<script>
+    let studentIds = [12, 25, 34, 45, 56];
+
+    const input = document.getElementById("studentIdInput");
+    const output = document.getElementById("output");
+    const totalCount = document.getElementById("totalCount");
+    const smallestId = document.getElementById("smallestId");
+    const largestId = document.getElementById("largestId");
+
+    function getInputValue() {
+        const value = input.value.trim();
+
+        if (value === "") {
+            showMessage("Please enter a Student ID.", "error");
+            return null;
+        }
+
+        const id = Number(value);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            showMessage("Student ID must be a positive whole number.", "error");
+            return null;
+        }
+
+        return id;
+    }
+
+    function showMessage(message, type = "info") {
+        output.innerHTML = `
+            <div class="message ${type}">
+                ${message}
+            </div>
+            ${generateArrayHTML()}
+        `;
+        updateStats();
+    }
+
+    function generateArrayHTML() {
+        if (studentIds.length === 0) {
+            return "<p>No student IDs available.</p>";
+        }
+
+        let items = studentIds
+            .map(id => `<span class="array-item">${id}</span>`)
+            .join("");
+
+        return `
+            <strong>Sorted Student IDs:</strong>
+            <div class="array-box">${items}</div>
+        `;
+    }
+
+    function updateStats() {
+        totalCount.textContent = studentIds.length;
+        smallestId.textContent = studentIds.length ? studentIds[0] : "-";
+        largestId.textContent = studentIds.length ? studentIds[studentIds.length - 1] : "-";
+    }
+
+    function binarySearch(id) {
+        let low = 0;
+        let high = studentIds.length - 1;
+
+        while (low <= high) {
+            let mid = Math.floor((low + high) / 2);
+
+            if (studentIds[mid] === id) {
+                return mid;
+            } else if (studentIds[mid] < id) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+        return -1;
+    }
+
+    function findInsertPosition(id) {
+        let low = 0;
+        let high = studentIds.length;
+
+        while (low < high) {
+            let mid = Math.floor((low + high) / 2);
+
+            if (studentIds[mid] < id) {
+                low = mid + 1;
+            } else {
+                high = mid;
+            }
+        }
+
+        return low;
+    }
+
+    function insertStudentId() {
+        const id = getInputValue();
+        if (id === null) return;
+
+        if (binarySearch(id) !== -1) {
+            showMessage(`Student ID ${id} already exists. Duplicate IDs are not allowed.`, "error");
+            return;
+        }
+
+        const position = findInsertPosition(id);
+        studentIds.splice(position, 0, id);
+
+        showMessage(`Student ID ${id} inserted successfully.`, "success");
+        input.value = "";
+    }
+
+    function deleteStudentId() {
+        const id = getInputValue();
+        if (id === null) return;
+
+        const index = binarySearch(id);
+
+        if (index === -1) {
+            showMessage(`Student ID ${id} was not found.`, "error");
+            return;
+        }
+
+        studentIds.splice(index, 1);
+        showMessage(`Student ID ${id} deleted successfully.`, "success");
+        input.value = "";
+    }
+
+    function searchStudentId() {
+        const id = getInputValue();
+        if (id === null) return;
+
+        const index = binarySearch(id);
+
+        if (index === -1) {
+            showMessage(`Student ID ${id} was not found.`, "error");
+        } else {
+            showMessage(`Student ID ${id} found at position ${index + 1}.`, "success");
+        }
+    }
+
+    function displayArray() {
+        showMessage("Displaying all student IDs in sorted order.", "info");
+    }
+
+    function exitProgram() {
+        output.innerHTML = `
+            <div class="message info">
+                Program exited. Thank you for using the Sorted Student ID Manager.
+            </div>
+        `;
+
+        input.disabled = true;
+
+        document.querySelectorAll("button").forEach(button => {
+            button.disabled = true;
+            button.style.opacity = "0.6";
+            button.style.cursor = "not-allowed";
+        });
+    }
+
+    input.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            insertStudentId();
+        }
+    });
+
+    updateStats();
+</script>
+
+</body>
+</html>
